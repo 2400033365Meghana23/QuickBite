@@ -1,364 +1,436 @@
-# QuickBite
+# 🍔 QuickBite
+### Smart Multi-Vendor Food Ordering & Management Platform
 
-QuickBite is a full-stack food-ordering application with customer, restaurant-owner, and administrator workflows. Customers can browse available restaurants and menus, manage a cart, place orders, and use a simulated payment flow. Owners manage menu items and progress orders; administrators manage users, restaurants, categories, and orders.
+A full-stack food-ordering application that connects customers, restaurant owners, and administrators through a role-based platform.
 
-## 1. Project Overview
+Customers can discover restaurants, browse menus, manage their carts, place orders, and track order status. Restaurant owners can manage menus and process incoming orders, while administrators oversee users, restaurants, categories, and platform activity.
 
-QuickBite provides a single web application for ordering food from approved restaurants. Its React frontend communicates with a Node.js/Express REST API, which reads and updates a MySQL database.
+**Built with React, Node.js, Express, and MySQL.**
 
-Payments are simulated for demonstration purposes only. QuickBite does not charge money or integrate with a payment provider.
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-ES_Modules-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/License-Not_Specified-lightgrey)
 
-## 2. Problem Statement
+---
 
-Small food-ordering workflows often rely on disconnected menus, customer messages, and manual order updates. QuickBite brings restaurant discovery, order submission, menu administration, and order-status management into a role-based web application.
+## 📌 Table of Contents
 
-## 3. Key Features
+- [Project Overview](#-project-overview)
+- [Problem Statement](#-problem-statement)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [Application Architecture](#-application-architecture)
+- [Database Design](#-database-design)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Installation and Setup](#-installation-and-setup)
+- [Environment Configuration](#-environment-configuration)
+- [Running the Application](#-running-the-application)
+- [API Overview](#-api-overview)
+- [Authentication and Security](#-authentication-and-security)
+- [Testing and Verification](#-testing-and-verification)
+- [Known Limitations](#-known-limitations)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
 
-### Customer Module
+## 🚀 Project Overview
 
-- Register and sign in as a customer.
-- Browse restaurants that are both approved and available.
-- Browse restaurant menus and search/filter the displayed food.
-- Add food to the cart, adjust quantities, remove items, and see the calculated total.
-- Place an order and view order history and status.
-- Start a simulated payment and record a demo success or failure.
-- Cancel an order while it is still in a cancellable pre-acceptance state.
-- Submit one rating and review for a completed order and view public restaurant reviews.
+QuickBite is designed to simplify food ordering and restaurant management through one integrated web application.
 
-### Restaurant Owner Module
+It provides separate workflows for:
 
-- Register as an owner and submit a restaurant application.
-- View restaurants assigned to the signed-in owner.
-- Create, edit, enable/disable, and remove menu items. Removal archives the item rather than physically deleting it.
-- View incoming orders for owned restaurants.
-- Accept or reject eligible orders and progress accepted orders through preparation, ready for pickup, and completion.
-- Access is restricted by the authenticated owner account and restaurant ownership checks.
+- **Customers:** Discover restaurants, explore food menus, place orders, and submit reviews.
+- **Restaurant Owners:** Manage restaurant menus and handle customer orders.
+- **Administrators:** Manage users, restaurant approvals, food categories, and orders.
 
-### Admin Module
+The frontend communicates with a REST API built using Node.js and Express. Application data is stored in a MySQL database.
 
-- View dashboard counts and order value.
-- List users and update account roles.
-- Approve restaurants, control availability, and assign an owner.
-- Create, edit, and delete food categories.
-- View orders and apply allowed order-status transitions.
+> **Payment Notice:** The current payment workflow is simulated for demonstration purposes. No real money is charged, and no external payment provider is integrated.
 
-## 4. Technology Stack
+## 🎯 Problem Statement
 
-| Area | Technologies |
+Small restaurant-ordering workflows can involve disconnected menus, customer messages, and manual order updates.
+
+QuickBite brings these activities into one role-based application, providing a centralized workflow for restaurant discovery, menu management, order placement, and order-status administration.
+
+## ✨ Key Features
+
+### 👤 Customer Module
+
+- Customer registration and login.
+- Browse approved and available restaurants.
+- View restaurant details and food menus.
+- Search and filter displayed food items.
+- Add, update, and remove cart items.
+- Calculate cart totals.
+- Place food orders.
+- View order history and order status.
+- Use a simulated payment workflow.
+- Cancel eligible orders before acceptance.
+- Submit ratings and reviews for completed orders.
+- View public restaurant reviews.
+
+### 🏪 Restaurant Owner Module
+
+- Register as a restaurant owner.
+- Submit a restaurant application for approval.
+- View assigned restaurants.
+- Add, edit, enable, and disable food items.
+- Archive menu items instead of physically deleting them.
+- View incoming restaurant orders.
+- Accept or reject eligible orders.
+- Update accepted orders through preparation, ready-for-pickup, and completion stages.
+- Access only the restaurants associated with the authenticated owner account.
+
+### 🛡️ Admin Module
+
+- View dashboard statistics and order value.
+- View registered users.
+- Update account roles.
+- Approve restaurant applications.
+- Manage restaurant availability.
+- Assign or unassign restaurant owners.
+- Create, update, and delete food categories.
+- View platform orders.
+- Apply permitted order-status transitions.
+
+## 🧰 Technology Stack
+
+| Layer | Technologies |
 |---|---|
-| Frontend | React 19, React Router 7, Vite 7 |
-| Backend | Node.js (ES modules), Express 5 |
-| Database | MySQL, accessed with `mysql2` |
-| Authentication | JSON Web Tokens (`jsonwebtoken`) |
-| Password hashing | `bcryptjs` |
-| Other backend packages | `cors`, `dotenv` |
-| Frontend quality tools | ESLint |
+| Frontend | React 19, React Router 7 |
+| Build Tool | Vite 7 |
+| Backend | Node.js, Express 5 |
+| Database | MySQL |
+| Database Driver | mysql2 |
+| Authentication | JSON Web Tokens |
+| Password Security | bcryptjs |
+| Configuration | dotenv |
+| Cross-Origin Requests | cors |
+| Code Quality | ESLint |
 
-Dependency versions are declared in `frontend/package.json` and `backend/package.json`.
+Dependency versions are maintained in the respective `package.json` files.
 
-## 5. Application Architecture
+## 🏗️ Application Architecture
+
+QuickBite follows a client-server architecture.
 
 ```mermaid
-flowchart LR
-    Browser["Customer / Owner / Admin browser"]
-    React["React SPA<br/>React Router + Vite"]
-    Proxy["Vite development proxy<br/>/api"]
-    API["Express REST API"]
-    Middleware["JSON body, JWT, role<br/>and ownership middleware"]
-    Controllers["API route handlers<br/>and controllers"]
-    Pool["mysql2 connection pool"]
-    MySQL[("MySQL<br/>quickbite_db")]
-    Demo["Demo payment workflow<br/>(no payment provider)"]
-
-    Browser --> React
-    React --> Proxy
-    Proxy --> API
-    API --> Middleware
-    Middleware --> Controllers
-    Controllers --> Pool
-    Pool --> MySQL
-    Controllers --> Demo
+flowchart TD
+    A["Customer / Owner / Admin"] --> B["React Frontend"]
+    B --> C["React Router"]
+    C --> D["Vite API Proxy"]
+    D --> E["Express REST API"]
+    E --> F["JWT and Role Middleware"]
+    F --> G["API Routes and Controllers"]
+    G --> H["MySQL Connection Pool"]
+    H --> I[("MySQL Database")]
+    G --> J["Simulated Payment Workflow"]
 ```
 
-In development, Vite forwards `/api` requests to `http://localhost:5000`. The Express server mounts route modules under `/api` and uses a MySQL connection pool.
+**Application flow:**
 
-## 6. Database Design and Tables
+1. Users interact with the React frontend.
+2. Frontend services send API requests.
+3. Express receives and processes requests.
+4. Authentication and authorization middleware validate protected operations.
+5. Controllers interact with MySQL through the connection pool.
+6. API responses are returned to the frontend.
 
-The application uses these tables:
+During development, Vite forwards `/api` requests to `http://localhost:5000`.
 
-| Table | Purpose |
+## 🗄️ Database Design
+
+QuickBite uses MySQL to store application information.
+
+| Table | Responsibility |
 |---|---|
-| `users` | Customer, owner, and administrator accounts. |
-| `restaurants` | Restaurant details, approval/availability, and assigned owner. |
-| `categories` | Menu food categories. |
-| `food_items` | Restaurant menu items, prices, availability, and archive flag. |
-| `orders` | Customer order, restaurant, total, and order status. |
-| `order_items` | Food item, quantity, and item price captured for an order. |
-| `payments` | Payment method, amount, and payment status; the current workflow records demo payments. |
-| `reviews` | Customer rating/comment associated with a restaurant and, when available, an order. |
+| `users` | Customer, owner, and administrator accounts |
+| `restaurants` | Restaurant details, approval, availability, and ownership |
+| `categories` | Food categories |
+| `food_items` | Menu items, prices, availability, and archive status |
+| `orders` | Customer orders and order status |
+| `order_items` | Food items and quantities within orders |
+| `payments` | Simulated payment records |
+| `reviews` | Customer ratings and comments |
 
-Application queries link orders to their customer and restaurant, order items to foods, and payments to orders. The checked-in migrations additionally define `restaurants.owner_user_id` as a foreign key to `users` with `ON DELETE SET NULL`, and `reviews.order_id` as a unique foreign key to `orders` with `ON DELETE SET NULL`.
+The application connects these records through database relationships and application queries.
 
-The repository does **not** contain the complete base schema or a schema-creation script. The four SQL files in `backend/migrations/` are additive migrations for an existing QuickBite database; they do not create all eight base tables. Exact base-table definitions and every base foreign-key constraint therefore cannot be verified from this repository alone.
+### Database Setup Note
 
-The migrations add restaurant ownership, extend allowed order statuses, link reviews to orders, and add the food-item archive flag. Apply them only once and in numeric order to a compatible existing schema.
+The repository currently contains four additive SQL migrations, not the complete base database schema.
 
-## 7. Project Folder Structure
+The migrations are:
+
+1. `001_restaurant_owner.sql`
+2. `002_payment_pending_status.sql`
+3. `003_review_order_link.sql`
+4. `004_food_archive_flag.sql`
+
+They add restaurant ownership, extend order statuses, connect reviews to orders, and add food-item archiving.
+
+**Important:** A compatible existing QuickBite database is required. The repository does not currently provide a complete base-schema creation script, so an empty database cannot be initialized using these migration files alone.
+
+The migrations must be applied only once, in numeric order, after backing up and checking the existing database.
+
+## 📁 Project Structure
 
 ```text
 QUICKBITE/
+│
 ├── backend/
-│   ├── config/          # MySQL pool configuration
-│   ├── controllers/     # Auth, restaurant, food, order, owner, admin, payment, review handlers
-│   ├── middleware/      # JWT/role checks and request-body normalization
-│   ├── migrations/      # Additive SQL migrations (not the base schema)
-│   ├── routes/          # Express route modules
-│   ├── scripts/         # Admin promotion and read-only API smoke script
-│   ├── test/            # Node.js tests
-│   ├── utils/           # Order workflow rules
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── migrations/
+│   ├── routes/
+│   ├── scripts/
+│   ├── test/
+│   ├── utils/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
+│
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── pages/       # Customer, owner, and admin screens
-│   │   ├── services/    # Frontend API requests
+│   │   ├── pages/
+│   │   ├── services/
 │   │   ├── assets/
 │   │   ├── App.jsx
 │   │   └── App.css
 │   ├── .env.example
 │   ├── package.json
 │   └── vite.config.js
+│
 ├── .gitignore
 └── README.md
 ```
 
-Generated `node_modules/` and `dist/` folders are omitted from this overview.
+Generated folders such as `node_modules/` and `dist/` are excluded.
 
-## 8. Prerequisites
+## 💻 Prerequisites
 
-- Node.js **20.19+ or 22.12+**, matching the installed Vite 7 engine requirement.
-- npm.
-- MySQL server; MySQL 8+ is recommended.
-- MySQL command-line client if applying the SQL migrations from PowerShell.
-- A compatible existing QuickBite base schema. Its creation script is not included in this repository.
+Install the following before running the application:
 
-## 9. Installation and Setup (Windows)
+- Node.js 20.19+ or 22.12+
+- npm
+- MySQL server (MySQL 8+ recommended)
+- MySQL command-line client
+- A compatible existing QuickBite base database schema
 
-Open PowerShell and change to the project folder:
+The complete base-schema creation script is not included in the repository.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```powershell
-Set-Location 'C:\path\to\QUICKBITE'
+git clone https://github.com/2400033365Meghana23/QuickBite.git
+cd QuickBite
 ```
 
-Install backend and frontend dependencies in their respective folders:
+### 2. Install Backend Dependencies
 
 ```powershell
-Set-Location .\backend
+cd backend
 npm install
+```
 
-Set-Location ..\frontend
+### 3. Install Frontend Dependencies
+
+```powershell
+cd ..\frontend
 npm install
 ```
 
-Configure the backend environment as described below, and ensure the MySQL database contains the existing base schema before starting the API.
+### 4. Configure the Database
 
-## 10. MySQL Database Configuration
+Ensure MySQL is running and a compatible existing QuickBite database has been prepared.
 
-The backend uses a MySQL server through `mysql2`. Have the MySQL command-line client (`mysql`) available and use an account with the necessary schema-alteration privileges. MySQL 8+ is recommended; the project does not declare a tested minimum server version. The backend connects to the database named by `DB_NAME` (the example uses `quickbite_db`).
+The backend expects the database name configured through `DB_NAME`, using `quickbite_db` in the example configuration.
 
-### Existing database requirement
+See the database setup section before applying migrations. Do not treat the migration files as a replacement for the base schema.
 
-These migration files are **not** a base schema. Before applying them, the target database must already contain a compatible QuickBite schema, including the tables `users`, `restaurants`, `categories`, `food_items`, `orders`, `order_items`, `payments`, and `reviews`. The migrations depend on existing columns such as `users.user_id`, `orders.order_id`, `orders.order_status`, and `reviews.restaurant_id`.
+## 🔐 Environment Configuration
 
-The following changes are explicitly defined by the four migrations:
-
-1. `001_restaurant_owner.sql` adds nullable `restaurants.owner_user_id INT`, index `idx_restaurants_owner_user_id`, and foreign key `fk_restaurants_owner_user` referencing `users(user_id)` with `ON DELETE SET NULL`.
-2. `002_payment_pending_status.sql` modifies the existing `orders.order_status` column to nullable `ENUM('PLACED', 'PAYMENT_PENDING', 'PAID', 'ACCEPTED', 'PREPARING', 'READY_FOR_PICKUP', 'COMPLETED', 'REJECTED', 'CANCELLED')` with default `'PLACED'`.
-3. `003_review_order_link.sql` adds nullable `reviews.order_id INT`, unique index `uq_reviews_order_id`, and foreign key `fk_reviews_order` referencing `orders(order_id)` with `ON DELETE SET NULL`.
-4. `004_food_archive_flag.sql` adds `food_items.is_deleted TINYINT(1) NOT NULL DEFAULT 0`.
-
-These migration files declare no primary keys. Backend queries refer to identifiers in the base tables, but the repository does not include their `CREATE TABLE` definitions, so their data types, primary keys, other indexes, constraints, and foreign keys cannot be verified here.
-
-### Applying migrations to a compatible existing database
-
-Back up the database first. Confirm that it is the intended database, that its base tables and referenced columns are compatible, and that these migrations have not already been applied. Run each file once, in numeric order, against the same target database. Replace the example host, user, and database name with values for your environment; `-p` prompts for the password rather than placing it in the command:
+Create the backend environment file:
 
 ```powershell
-Set-Location 'C:\path\to\QUICKBITE\backend'
-Get-Content .\migrations\001_restaurant_owner.sql | mysql -h your_mysql_host -u your_mysql_user -p quickbite_db
-Get-Content .\migrations\002_payment_pending_status.sql | mysql -h your_mysql_host -u your_mysql_user -p quickbite_db
-Get-Content .\migrations\003_review_order_link.sql | mysql -h your_mysql_host -u your_mysql_user -p quickbite_db
-Get-Content .\migrations\004_food_archive_flag.sql | mysql -h your_mysql_host -u your_mysql_user -p quickbite_db
-```
-
-Do **not** rerun these migrations on a database where they have already been applied. They use `ALTER TABLE` statements and are not documented as repeatable or idempotent.
-
-### Fresh database limitation
-
-A completely fresh database **cannot currently be initialized from this repository alone**. No full base-schema SQL file or complete schema-creation instructions are included; the four migrations only alter existing tables. Fresh setup still requires a reviewed base-schema SQL file or equivalent documentation that defines and creates all required tables, columns, data types, primary keys, foreign keys, indexes, and constraints before these migrations can be applied. Do not treat an empty database plus these migration files as a supported setup.
-
-## 11. Environment Variables
-
-For a new local setup, copy the example file and replace placeholders with local values:
-
-```powershell
-Set-Location 'C:\path\to\QUICKBITE\backend'
+cd ..\backend
 Copy-Item .\.env.example .\.env
 ```
 
-Do not overwrite an existing `backend/.env`. The variables used by the backend are:
+Do not overwrite an existing `.env` file.
 
-| Variable | Purpose | Example placeholder |
-|---|---|---|
-| `PORT` | Backend HTTP port; defaults to `5000`. | `5000` |
-| `DB_HOST` | MySQL hostname. | `localhost` |
-| `DB_USER` | MySQL username. | `your_mysql_user` |
-| `DB_PASSWORD` | MySQL password. | `your_mysql_password` |
-| `DB_NAME` | MySQL database name. | `quickbite_db` |
-| `JWT_SECRET` | Secret used to sign and verify JWTs. Use a long, random value. | `replace_with_a_long_random_secret` |
-| `FRONTEND_URL` | Comma-separated allowed browser origins for CORS. | `http://localhost:5173` |
-| `NODE_ENV` | Optional runtime mode; non-production owner errors may include diagnostic details. | `production` |
+Configure the following variables using your own local values:
 
-`frontend/.env.example` defines `VITE_API_URL=http://localhost:5000/api`. The Vite development server uses its configured `/api` proxy to `http://localhost:5000`; for a production frontend build, set `VITE_API_URL` to the API base URL or serve the API at `/api`.
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port; defaults to `5000` |
+| `DB_HOST` | MySQL hostname |
+| `DB_USER` | MySQL username |
+| `DB_PASSWORD` | MySQL password |
+| `DB_NAME` | Database name |
+| `JWT_SECRET` | Secret used for JWT signing and verification |
+| `FRONTEND_URL` | Allowed frontend origins for CORS |
+| `NODE_ENV` | Runtime environment |
 
-The API smoke script also accepts optional `QUICKBITE_API_URL` to target a different API base URL. Never commit `.env` files or publish real passwords, JWT secrets, or database credentials. `.gitignore` excludes environment files while allowing the example files.
+The frontend example file defines:
 
-## 12. How to Run Frontend and Backend
+```env
+VITE_API_URL=http://localhost:5000/api
+```
 
-Start the backend in one PowerShell terminal:
+The Vite development server uses the configured `/api` proxy. For a production build, configure `VITE_API_URL` to point to the API base URL or serve the API at `/api`.
+
+Never commit real credentials, passwords, or JWT secrets.
+
+## ▶️ Running the Application
+
+Start the backend in the first terminal:
 
 ```powershell
-Set-Location 'C:\path\to\QUICKBITE\backend'
+cd backend
 npm run dev
 ```
 
-The backend listens on port `5000` by default. `npm start` runs the same server without Nodemon.
+The backend listens on port `5000` by default.
 
 Start the frontend in a second terminal:
 
 ```powershell
-Set-Location 'C:\path\to\QUICKBITE\frontend'
+cd frontend
 npm run dev
 ```
 
-Open the URL printed by Vite, normally `http://localhost:5173`. If that port is occupied, Vite can select another port; set `FRONTEND_URL` to the actual frontend origin so the browser origin is allowed by backend CORS.
+Open the URL printed by Vite, normally:
 
-The API provides `GET /api/health` and `GET /api/db-check` for service and database connectivity checks.
+```text
+http://localhost:5173
+```
 
-### Creating an administrator account
+If Vite selects another port, update `FRONTEND_URL` to allow that frontend origin.
 
-Public registration creates customer or owner accounts, not administrators. Register the intended account, then run this local administrative command:
+### Creating an Administrator Account
+
+Public registration supports customer and owner accounts, not administrator accounts.
+
+After registering the intended account, use the local promotion command:
 
 ```powershell
-Set-Location 'C:\path\to\QUICKBITE\backend'
+cd backend
 npm run admin:promote -- admin@example.com
 ```
 
-Replace the example address with the registered account's email. Sign out and sign in again after promotion so the browser obtains a JWT with the updated role.
+Replace the example email with the registered account's email address. Sign out and sign in again to obtain a JWT with the updated role.
 
-## 13. API Endpoints Overview
+## 🔗 API Overview
 
-All endpoints are mounted under `/api`. Routes marked **JWT** require `Authorization: Bearer <token>`; **customer**, **owner**, and **admin** indicate role-protected routes.
+All endpoints are mounted under `/api`.
 
-| Method | Path | Access / purpose |
+| Module | Endpoint Examples | Access |
 |---|---|---|
-| `POST` | `/auth/register` | Public registration for customers or owner applications. |
-| `POST` | `/auth/login` | Public login. |
-| `GET` | `/auth/me` | JWT; verify the current account. |
-| `GET` | `/restaurants` | Public list of approved, available restaurants. |
-| `GET` | `/restaurants/:id` | Public restaurant details. |
-| `GET` | `/food` | Public food list. |
-| `GET` | `/food/restaurant/:id` | Public food items for a restaurant. |
-| `POST` | `/orders` | JWT; create an order. |
-| `GET` | `/orders/my-orders` | JWT; read the signed-in account's order history. |
-| `PATCH` | `/orders/:id/cancel` | JWT; cancel an eligible order belonging to the signed-in account. |
-| `POST` | `/payments/orders/:orderId/demo` | JWT; create or return a pending simulated payment. |
-| `POST` | `/payments/:paymentId/demo-result` | JWT; record a simulated `SUCCESS` or `FAILED` result. |
-| `GET` | `/reviews/restaurants/:id` | Public restaurant reviews. |
-| `POST` | `/reviews` | JWT customer; review an eligible completed order. |
-| `GET` | `/owner/dashboard` | JWT owner; assigned restaurant overview. |
-| `GET` | `/owner/food` | JWT owner; owned restaurants' food items. |
-| `GET` | `/owner/food/categories` | JWT owner; available food categories. |
-| `POST` | `/owner/food` | JWT owner; create a food item. |
-| `PATCH` | `/owner/food/:id` | JWT owner; update an owned food item. |
-| `DELETE` | `/owner/food/:id` | JWT owner; archive an owned food item. |
-| `GET` | `/owner/orders` | JWT owner; orders for owned restaurants. |
-| `PATCH` | `/owner/orders/:id/status` | JWT owner; apply an allowed status transition. |
-| `GET` | `/admin/dashboard` | JWT admin; dashboard statistics. |
-| `GET` | `/admin/users` | JWT admin; list users. |
-| `PATCH` | `/admin/users/:id/role` | JWT admin; update an account role. |
-| `GET` | `/admin/restaurants` | JWT admin; list restaurants. |
-| `PATCH` | `/admin/restaurants/:id` | JWT admin; update approval or availability. |
-| `PATCH` | `/admin/restaurants/:id/owner` | JWT admin; assign or unassign an owner. |
-| `GET` | `/admin/categories` | JWT admin; list categories. |
-| `POST` | `/admin/categories` | JWT admin; create a category. |
-| `PATCH` | `/admin/categories/:id` | JWT admin; update a category. |
-| `DELETE` | `/admin/categories/:id` | JWT admin; delete a category. |
-| `GET` | `/admin/orders` | JWT admin; list orders. |
-| `PATCH` | `/admin/orders/:id/status` | JWT admin; apply an allowed status transition. |
-| `GET` | `/health` | Backend health response. |
-| `GET` | `/db-check` | Check MySQL connectivity and return the selected database name. |
+| Authentication | `/auth/register`, `/auth/login`, `/auth/me` | Public / JWT |
+| Restaurants | `/restaurants`, `/restaurants/:id` | Public |
+| Food | `/food`, `/food/restaurant/:id` | Public |
+| Orders | `/orders`, `/orders/my-orders`, `/orders/:id/cancel` | JWT |
+| Payments | `/payments/orders/:orderId/demo`, `/payments/:paymentId/demo-result` | JWT |
+| Reviews | `/reviews`, `/reviews/restaurants/:id` | Customer JWT / Public |
+| Owner | `/owner/dashboard`, `/owner/food`, `/owner/orders` | Owner JWT |
+| Admin | `/admin/dashboard`, `/admin/users`, `/admin/restaurants`, `/admin/categories`, `/admin/orders` | Admin JWT |
 
-## 14. Authentication and Security
+Additional endpoints support individual CRUD operations and permitted order-status updates.
 
-- Passwords are hashed with `bcryptjs` before storage; they are not returned by the authentication endpoints.
-- Successful login issues a JWT that expires after one day. Protected frontend requests send it as a bearer token.
-- The frontend stores the login token in browser `localStorage`.
-- Backend middleware verifies the token and looks up the current account and role. Owner and admin routes enforce role checks; owner data queries also scope access to the owner's assigned restaurant.
-- SQL values are passed as query parameters in database operations.
-- Express JSON request bodies are limited to 100 KB, and CORS uses the configured frontend-origin allowlist.
-- Keep secrets in local environment files. The example files contain placeholders only.
+Service checks:
 
-These controls are suitable for the application's current demonstration scope; perform a separate production security review before deployment.
+- `GET /api/health`
+- `GET /api/db-check`
 
-## 15. Testing and Verification Results
+See the backend route modules for the complete endpoint definitions and supported request formats.
 
-The following checks have been recorded for the project:
+## 🔒 Authentication and Security
 
-- `backend`: `npm test` — **11 tests passed, 0 failed** in a previous documentation verification; not rerun during the current README review.
-- `frontend`: `npm run lint` and `npm run build` — **passed** during the Phase 5 UI polish verification; Vite reported version 7.3.8.
-- Read-only API smoke checks and authenticated customer/owner/admin workflow verification — **reported passed during Phase 5**. The smoke script checks health/database access, selected read routes, session verification, role denials, and invalid requests; it does not create orders, payments, or reviews.
-- Browser UI checks — login/registration, password visibility, validation/loading feedback, and tested public/owner/admin pages were checked at 1366px, 768px, and 390px. These checks do not represent exhaustive manual verification of every route and form.
+- Passwords are hashed using `bcryptjs`.
+- JWTs are issued after successful login and expire after one day.
+- Protected requests use bearer-token authentication.
+- Backend middleware verifies the current account and role.
+- Owner routes enforce restaurant ownership checks.
+- SQL values are passed as query parameters.
+- Express JSON request bodies are limited to 100 KB.
+- CORS uses configured frontend-origin restrictions.
+- Environment secrets are excluded from version control.
 
-For local checks, use the commands actually defined in the package manifests:
+These controls support the current demonstration scope. A separate security review is required before production deployment.
+
+## 🧪 Testing and Verification
+
+Previously recorded project verification includes:
+
+| Check | Recorded Result |
+|---|---|
+| Backend unit tests | 11 passed, 0 failed |
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Read-only API smoke checks | Reported passed |
+| Authenticated customer, owner, and admin workflow checks | Reported passed |
+| Responsive browser checks | 1366px, 768px, and 390px |
+
+These are previous verification results, not a claim that all checks were rerun during this README update.
+
+Run the checks locally:
+
+**Backend tests**
 
 ```powershell
-# Backend unit tests
-Set-Location 'C:\path\to\QUICKBITE\backend'
+cd backend
 npm test
+```
 
-# Read-only API smoke checks (backend and MySQL must be running/configured)
+**API smoke checks**
+
+```powershell
 npm run smoke
+```
 
-# Frontend checks
-Set-Location 'C:\path\to\QUICKBITE\frontend'
+The backend and MySQL must be running and configured for the smoke checks.
+
+**Frontend checks**
+
+```powershell
+cd frontend
 npm run lint
 npm run build
 ```
 
-## 16. Known Limitations
+## ⚠️ Known Limitations
 
-- **Duplicate-order idempotency is not implemented.** Repeated order submissions are not deduplicated by an idempotency key.
-- Payments are simulated. No real payment gateway, charge, settlement, or provider callback is integrated.
-- Order status is shown in order history; there is no live courier location or real-time delivery tracking.
-- The complete base MySQL schema/creation script is not included, so a fresh database cannot be initialized solely from this repository.
-- Owner registration creates an unapproved, unavailable restaurant application; an administrator must review it and assign an owner before it appears to customers.
-- Admin promotion uses a local command rather than a public self-service registration flow.
+- Payment processing is simulated; no real payment provider is integrated.
+- Duplicate order submissions are not protected by an idempotency mechanism.
+- Live courier location and real-time delivery tracking are not implemented.
+- A complete base database schema is not included.
+- Owner-submitted restaurant applications require administrator approval and owner assignment.
+- Administrator promotion is performed using a local command.
 
-## 17. Future Enhancements
+## 🔮 Future Enhancements
 
-- Add idempotency protection for order creation and safely handle repeated client submissions.
-- Integrate a payment provider with verified webhooks and a documented refund lifecycle.
-- Add real-time delivery updates if delivery operations are introduced.
-- Check in versioned, reproducible base-schema setup and migration guidance.
-- Expand automated browser and integration coverage across all roles and error paths.
-- Add operational controls such as API rate limiting and production monitoring.
+- Implement idempotency protection for order creation.
+- Integrate a real payment provider and verified payment webhooks.
+- Add real-time delivery updates.
+- Include a complete versioned database schema and setup guide.
+- Expand automated integration and browser testing.
+- Add API rate limiting and production monitoring.
 
-## 18. Author / Developer
+## 👩‍💻 Author
 
-**Author:** Meghana Lalam  
-**GitHub:** [Add your GitHub profile URL]
+**Meghana Lalam**
 
-No GitHub profile URL was available in the project context or Git configuration.
+- GitHub: [2400033365Meghana23](https://github.com/2400033365Meghana23)
+- Project Repository: [QuickBite](https://github.com/2400033365Meghana23/QuickBite)
+
+---
+
+*QuickBite — Bringing customers, restaurants, and food ordering together.*
