@@ -1,0 +1,12 @@
+ALTER TABLE orders
+  MODIFY COLUMN order_status ENUM(
+    'PLACED',
+    'PAYMENT_PENDING',
+    'PAID',
+    'ACCEPTED',
+    'PREPARING',
+    'READY_FOR_PICKUP',
+    'COMPLETED',
+    'REJECTED',
+    'CANCELLED'
+  ) NULL DEFAULT 'PLACED';

@@ -1,0 +1,29 @@
+{
+  "watch": [
+    "server.js",
+    "config",
+    "controllers",
+    "middleware",
+    "routes",
+    "utils"
+  ],
+  "ext": "js,mjs,cjs",
+  "ignore": [
+    "**/node_modules/**",
+    "**/migrations/**",
+    "**/scripts/**",
+    "**/test/**",
+    "**/logs/**",
+    "**/tmp/**",
+    "**/temp/**",
+    "**/coverage/**",
+    "**/*.log",
+    "**/*.tmp",
+    "**/*.swp",
+    "**/.env",
+    "**/.env.*",
+    "**/package.json",
+    "**/package-lock.json"
+  ],
+  "delay": "750"
+}
