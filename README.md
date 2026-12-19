@@ -1,4 +1,5 @@
 # 🍔 QuickBite
+
 ### Smart Multi-Vendor Food Ordering & Management Platform
 
 A full-stack food-ordering application that connects customers, restaurant owners, and administrators through a role-based platform.
@@ -21,6 +22,7 @@ Customers can discover restaurants, browse menus, manage their carts, place orde
 - [Project Overview](#-project-overview)
 - [Problem Statement](#-problem-statement)
 - [Key Features](#-key-features)
+- [Application Screenshots](#-application-screenshots)
 - [Technology Stack](#-technology-stack)
 - [Application Architecture](#-application-architecture)
 - [Database Design](#-database-design)
@@ -35,6 +37,8 @@ Customers can discover restaurants, browse menus, manage their carts, place orde
 - [Known Limitations](#-known-limitations)
 - [Future Enhancements](#-future-enhancements)
 - [Author](#-author)
+
+---
 
 ## 🚀 Project Overview
 
@@ -96,6 +100,44 @@ QuickBite brings these activities into one role-based application, providing a c
 - Create, update, and delete food categories.
 - View platform orders.
 - Apply permitted order-status transitions.
+
+## 📸 Application Screenshots
+
+The following screenshots demonstrate the main customer interface and management dashboards of QuickBite.
+
+### Customer Interface
+
+**1. Home Page**
+
+![QuickBite Home Page](screenshots/home.png)
+
+**2. Restaurants**
+
+![Restaurants Page](screenshots/restaurants.png)
+
+**3. Food Menu**
+
+![Food Menu](screenshots/foodmenu.png)
+
+**4. Shopping Cart**
+
+![Shopping Cart](screenshots/cart.png)
+
+**5. My Orders**
+
+![My Orders](screenshots/myorders.png)
+
+### Management Dashboards
+
+**6. Restaurant Owner Dashboard**
+
+![Restaurant Owner Dashboard](screenshots/owner.png)
+
+**7. Admin Dashboard**
+
+![Admin Dashboard](screenshots/admin.png)
+
+---
 
 ## 🧰 Technology Stack
 
@@ -205,6 +247,15 @@ QUICKBITE/
 │   ├── .env.example
 │   ├── package.json
 │   └── vite.config.js
+│
+├── screenshots/
+│   ├── home.png
+│   ├── restaurants.png
+│   ├── foodmenu.png
+│   ├── cart.png
+│   ├── myorders.png
+│   ├── owner.png
+│   └── admin.png
 │
 ├── .gitignore
 └── README.md
@@ -368,18 +419,20 @@ These controls support the current demonstration scope. A separate security revi
 
 ## 🧪 Testing and Verification
 
-Previously recorded project verification includes:
+Project verification performed during development includes:
 
-| Check | Recorded Result |
+| Check | Result |
 |---|---|
 | Backend unit tests | 11 passed, 0 failed |
 | Frontend ESLint | Passed |
 | Frontend production build | Passed |
-| Read-only API smoke checks | Reported passed |
-| Authenticated customer, owner, and admin workflow checks | Reported passed |
-| Responsive browser checks | 1366px, 768px, and 390px |
+| Customer registration and login | Manually checked |
+| Cart and order placement | Manually checked |
+| Simulated payment and order history | Manually checked |
+| Restaurant owner workflow | Manually checked |
+| Admin dashboard workflow | Manually checked |
 
-These are previous verification results, not a claim that all checks were rerun during this README update.
+These results describe the checks performed during development. They are not a claim that every test was rerun during this README update.
 
 Run the checks locally:
 
